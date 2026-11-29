@@ -5599,6 +5599,70 @@ window.DIZIN = [
 "ok": true
 },
 {
+"id": "E-790",
+"ad": "Yorum seçenekleri · Bu kullanıcıyı engelle",
+"tur": "durum",
+"alt": "Yorumlar",
+"dosya": "ekranlar/icerik/yorumlar.html?durum=engelle-menu",
+"ok": true
+},
+{
+"id": "E-791",
+"ad": "Kullanıcıyı engelle · onay",
+"tur": "sistem",
+"alt": "Yorumlar",
+"dosya": "ekranlar/icerik/yorumlar.html?durum=engelle",
+"ok": true
+},
+{
+"id": "E-792",
+"ad": "Kullanıcı engellendi · yorumları gizlendi, Geri al",
+"tur": "durum",
+"alt": "Yorumlar",
+"dosya": "ekranlar/icerik/yorumlar.html?durum=engellendi",
+"ok": true
+},
+{
+"id": "E-793",
+"ad": "Engellenen kullanıcılar",
+"tur": "hesap",
+"alt": "Tercihler ve ayarlar",
+"dosya": "ekranlar/hesap/engellenenler.html",
+"ok": true
+},
+{
+"id": "E-794",
+"ad": "Engellenen kullanıcılar · boş",
+"tur": "durum",
+"alt": "Tercihler ve ayarlar",
+"dosya": "ekranlar/hesap/engellenenler.html?durum=bos",
+"ok": true
+},
+{
+"id": "E-795",
+"ad": "Engellenen kullanıcılar · yükleniyor",
+"tur": "durum",
+"alt": "Tercihler ve ayarlar",
+"dosya": "ekranlar/hesap/engellenenler.html?durum=yukleniyor",
+"ok": true
+},
+{
+"id": "E-796",
+"ad": "Engellenen kullanıcılar · hata",
+"tur": "durum",
+"alt": "Tercihler ve ayarlar",
+"dosya": "ekranlar/hesap/engellenenler.html?durum=hata",
+"ok": true
+},
+{
+"id": "E-797",
+"ad": "Engeli kaldır · onay ve Geri al",
+"tur": "sistem",
+"alt": "Tercihler ve ayarlar",
+"dosya": "ekranlar/hesap/engellenenler.html?durum=kaldirildi",
+"ok": true
+},
+{
 "id": "E-517",
 "ad": "Hesabı sil · bilgilendirme",
 "tur": "hesap",

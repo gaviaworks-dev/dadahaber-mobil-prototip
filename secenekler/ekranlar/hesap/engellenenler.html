@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<title>Engellenen kullanıcılar</title>
+<!--
+  ENGELLENEN KULLANICILAR · E-793–E-797 · P-01 (Beyar 29.11; App Store 1.2) · kök: Liste · Gizlilik ve Veriler › Topluluk'tan açılır, alt çubukta "Hesabım".
+  Yapı: büyük başlık + kısa açıklama → kişi satırları (kitin yazar satırı kalıbı: baş harf avatarı, ad, "Engellendi · tarih", sağda "Engeli kaldır")
+        → altta not. Engeli kaldır: kitin onay penceresi ("engel-kaldir"); onaylanınca satır kalkar, "Engel kaldırıldı · Geri al" bildirimi.
+  Parametreler: ?durum=bos (engellediğin kimse yok) | yukleniyor (iskelet) | hata (&hata=zaman-asimi) | kaldir (onay penceresi açık) | kaldirildi (satır kalktı + bildirim)
+    · ?uye=0 (misafir: aynı liste, engeller bu cihazda; ayrı uyarı yok, Beyar 29.11) · ?tema=koyu · ?calan=1
+  Kurallar (Beyar 29.11): engel tek yönlü, engellenen fark etmez; engellenenin yorumları ve yanıtları okurda tamamen gizlenir (yanıt dizisinde yer tutucu yok);
+    misafirin engeli cihazda tutulur, üye olunca hesabına taşınır (ekranda ayrıca söylenmez).
+  Veri: D.detay.yorumlar'daki okurlar (Barış Karaca, Seda Yıldız); yeni kişi uydurulmadı. Varsayım (onaylanmadı): engellenme tarihleri.
+-->
+<link rel="stylesheet" href="../../_ortak/cerceve.css">
+<link rel="stylesheet" href="../../_ortak/marka.css">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../_ortak/icerik.js"></script>
+<script src="../../_ortak/cerceve.js"></script>
+<script src="../../_ortak/icerik-ek.js"></script>
+<script src="../../kit/kit.js"></script>
+</head>
+<body>
+<div class="ekran" id="ekran"></div>
+<script>
+(function(){
+  var e = document.getElementById('ekran'), DUR = K.durum, Y = D.detay.yorumlar;
+  var ENGEL = [{ ad: Y[2].ad, tarih: '22 Kas' }, { ad: Y[3].ad, tarih: '20 Kas' }];
+  if (DUR === 'kaldirildi') ENGEL = ENGEL.slice(1);
+  function satir(k){ return '<div class="k-yazar-satir"><span class="k-avatar m notr">' + K.bas(k.ad) + '</span><span><b>' + k.ad + '</b><small>Engellendi · ' + k.tarih + '</small></span>' +
+    K.btn({ metin: 'Engeli kaldır', boy: 'kucuk', tur: 'sade', attr: 'data-engel-kaldir data-ad="' + k.ad + '"' }) + '</div>'; }
+  var bas = '<div class="k-ust-bosluk"></div><div class="k-bbas"><h1>Engellenen kullanıcılar</h1><p>Engellediğin okurların yorumlarını ve yanıtlarını görmezsin; onlar bunu fark etmez.</p></div>';
+  var ic;
+  if (DUR === 'hata') ic = '<div class="k-ust-bosluk"></div>' + K.hata({ tur: K.q.get('hata') === 'zaman-asimi' ? 'zaman-asimi' : 'sunucu' });
+  else if (DUR === 'yukleniyor') ic = bas + '<div class="k-ic">' + K.iskelet('yorum', 3) + '</div>';
+  else if (DUR === 'bos' || !ENGEL.length) ic = bas + K.bos({ ikon: 'fa-user-slash', baslik: 'Engellediğin kimse yok', aciklama: 'Bir yorumun seçeneklerinden "Bu kullanıcıyı engelle"yi seçersen burada görünür.' });
+  else ic = bas + '<div class="k-ic">' + ENGEL.map(satir).join('') + '<p class="k-grup-n" style="margin:var(--b-12) 0 0">Engeli kaldırırsan bu okurun yorumlarını yeniden görürsün.</p></div>';
+  e.innerHTML = ic + '<div class="k-son"></div>';
+  K.ustCubuk({ geri: true, baslik: 'Engellenen kullanıcılar', buyuk: !(DUR === 'hata') });
+  K.altCubuk('hesap');
+  K.oynatici();
+  K.cekmece();
+
+  var hedef = null;
+  function kaldirOnay(ad){ K.pencere('engel-kaldir', { baslik: '"' + ad + '" için engel kaldırılsın mı?', acik: true }); }
+  if (DUR === 'kaldir' && ENGEL.length) { hedef = e.querySelector('[data-engel-kaldir]'); kaldirOnay(hedef.getAttribute('data-ad')); }
+  if (DUR === 'kaldirildi') K.toast('Engel kaldırıldı', { ikon: 'fa-user-check', geriAl: true, alt: Y[2].ad + ' adlı okurun yorumlarını yeniden görürsün', sure: 0 });
+  document.addEventListener('click', function(ev){
+    var x = ev.target.closest('[data-engel-kaldir]');
+    if (x) { ev.preventDefault(); hedef = x; kaldirOnay(x.getAttribute('data-ad')); return; }
+    if (ev.target.closest('[data-engel-kaldir-onay]') && hedef) {
+      var sat = hedef.closest('.k-yazar-satir'), ad = hedef.getAttribute('data-ad'); sat.hidden = true;
+      K.toast('Engel kaldırıldı', { ikon: 'fa-user-check', geriAl: true, alt: ad + ' adlı okurun yorumlarını yeniden görürsün', eylemFn: function(){ sat.hidden = false; } });
+    }
+    var yd = ev.target.closest('[data-yeniden]'); if (yd) { yd.classList.add('is-yukleniyor'); yd.innerHTML = K.I('fa-circle-notch', 'fa-spin') + '<span>Deneniyor</span>';
+      setTimeout(function(){ var q = new URLSearchParams(location.search); q.delete('durum'); q.delete('hata'); location.search = q.toString(); }, 1200); }
+  });
+})();
+</script>
+</body>
+</html>

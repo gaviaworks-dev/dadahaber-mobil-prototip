@@ -789,6 +789,9 @@
     gecmis: { ikon: 'fa-clock-rotate-left', tehlike: true, baslik: 'Geçmiş temizlensin mi?', metin: 'Okuduğun, izlediğin ve dinlediğin bütün haberler listeden kalkar.', yan: true, eylemler: [VZ, { metin: 'Temizle', tur: 'tehlike', attr: 'data-kapat' }] },
     'klasor-sil': { ikon: 'fa-folder-open', tehlike: true, baslik: '"Okunacaklar" silinsin mi?', metin: 'İçindeki haberler Kaydedilenler\'de kalır.', yan: true, eylemler: [VZ, { metin: 'Sil', tur: 'tehlike', attr: 'data-kapat' }] },
     'takip-birak': { ikon: 'fa-heart', baslik: '"' + D.uye.takip[1] + '" takibi bırakılsın mı?', metin: 'Bu konudaki haberler ana sayfanda öne çıkmaz.', yan: true, eylemler: [VZ, { metin: 'Bırak', tur: 'ikincil', attr: 'data-kapat' }] },
+    /* P-01 kullanıcı engelleme (Beyar 29.11): ad çağırırken verilir (ek.baslik); tek yönlü, engellenen fark etmez */
+    engelle: { ikon: 'fa-user-slash', baslik: 'Bu kullanıcı engellensin mi?', metin: 'Yorumlarını ve yanıtlarını artık görmezsin; o bunu fark etmez. Engeli Gizlilik ve Veriler › Engellenen kullanıcılar\'dan kaldırabilirsin.', yan: true, eylemler: [VZ, { metin: 'Engelle', tur: 'tehlike', attr: 'data-kapat data-engelle-onay' }] },
+    'engel-kaldir': { ikon: 'fa-user-check', baslik: 'Engel kaldırılsın mı?', metin: 'Bu kullanıcının yorumlarını yeniden görürsün.', yan: true, eylemler: [VZ, { metin: 'Kaldır', tur: 'ikincil', attr: 'data-kapat data-engel-kaldir-onay' }] },
     'yorum-sil': { baslik: 'Yazdığın yorum silinsin mi?', metin: 'Yorumun gönderilmedi. Çıkarsan yazdıkların kaybolur.', yan: true, eylemler: [{ metin: 'Yazmaya dön', tur: 'sade', attr: 'data-kapat' }, { metin: 'Sil', tur: 'tehlike', attr: 'data-kapat' }] },
     oturum: { ikon: 'fa-lock', baslik: 'Oturumun sona erdi', metin: 'Güvenliğin için yeniden giriş yapman gerekiyor.', eylemler: [{ metin: 'Yeniden giriş yap', ikon: 'fa-right-to-bracket', tur: 'birincil' }, { metin: 'Misafir olarak devam et', tur: 'metin', attr: 'data-kapat' }] }
   };
@@ -796,14 +799,14 @@
   var MENU = {
     siralama: [{ baslik: 'Sırala' }, { metin: 'En yeni', ikon: 'fa-clock', secili: true }, { metin: 'En eski', ikon: 'fa-clock-rotate-left' }, { metin: 'En çok beğenilen', ikon: 'fa-thumbs-up' }],
     klasor: [{ metin: 'Yeniden adlandır', ikon: 'fa-pen' }, { metin: 'Çevrimdışı indir', ikon: 'fa-circle-down' }, { ayrac: true }, { metin: 'Klasörü sil', ikon: 'fa-trash-can', tehlike: true }],
-    yorum: [{ metin: 'Bildir', ikon: 'fa-flag' }, { metin: 'Kopyala', ikon: 'fa-copy' }, { ayrac: true }, { metin: 'Sil', ikon: 'fa-trash-can', tehlike: true, pasif: true }]
+    yorum: [{ metin: 'Bildir', ikon: 'fa-flag' }, { metin: 'Kopyala', ikon: 'fa-copy' }, { metin: 'Bu kullanıcıyı engelle', ikon: 'fa-user-slash', attr: 'data-engelle' }, { ayrac: true }, { metin: 'Sil', ikon: 'fa-trash-can', tehlike: true, pasif: true }]
   };
   K.MENU = MENU;
   K.menu = function(o, ek){ if (typeof o === 'string') o = Object.assign({ ogeler: MENU[o] }, ek); o = o || {};
     var yer = o.yer || document.body;
     var m = ekle(yer, '<div class="k-menu' + (o.yerinde ? ' yerinde' : '') + '" role="menu">' + o.ogeler.map(function(x){
       if (x.ayrac) return '<hr>'; if (x.baslik) return '<div class="k-menu-b">' + x.baslik + '</div>';
-      return '<button type="button" class="k-menu-o' + (x.tehlike ? ' tehlike' : '') + '" role="menuitem' + (x.secili != null ? 'radio" aria-checked="' + !!x.secili : '') + '"' + (x.pasif ? ' disabled' : '') + ' data-kapat>' + (x.ikon ? I(x.ikon) : '') + x.metin + (x.secili != null ? I('fa-check', 'tik') : '') + '</button>'; }).join('') + '</div>');
+      return '<button type="button" class="k-menu-o' + (x.tehlike ? ' tehlike' : '') + '" role="menuitem' + (x.secili != null ? 'radio" aria-checked="' + !!x.secili : '') + '"' + (x.pasif ? ' disabled' : '') + (x.attr ? ' ' + x.attr : '') + ' data-kapat>' + (x.ikon ? I(x.ikon) : '') + x.metin + (x.secili != null ? I('fa-check', 'tik') : '') + '</button>'; }).join('') + '</div>');
     if (o.hedef && !o.yerinde) { var r = o.hedef.getBoundingClientRect(), y = yer.getBoundingClientRect(); m.style.top = (r.bottom - y.top + 4) + 'px'; m.style.right = Math.max(8, y.right - r.right) + 'px'; }
     else if (o.konum) { for (var k in o.konum) m.style[k] = o.konum[k]; }
     var c = katman(m, null, yer, o.acik || o.yerinde);
@@ -898,7 +901,13 @@
     if (t.closest('[data-menu]') && K._cekmece) K._cekmece.ac();
     if ((x = t.closest('[data-sayfa]')) && !x.closest('.k-sahne-statik')) { ev.preventDefault(); var ad = x.getAttribute('data-sayfa'); if (HAZIR[ad]) K.sayfa(ad, { eylem: x.getAttribute('data-eylem') || undefined, yer: x.closest('.k-sahne') || undefined }); }
     if ((x = t.closest('[data-yeni-klasor]'))) { ev.preventDefault(); K.sayfa('yeni-klasor', { yer: x.closest('.k-sahne') || undefined }); }
-    if ((x = t.closest('[data-menu-ac]'))) { ev.preventDefault(); ev.stopPropagation(); K.menu(x.getAttribute('data-menu-ac'), { hedef: x, yer: x.closest('.k-sahne') || undefined }); }
+    /* P-01 engelleme: menüdeki madde → onay penceresi; onay → yazarın bütün yorumları ve yanıtları tamamen kalkar (yer tutucu yok), bildirim + Geri al */
+    if ((x = t.closest('[data-engelle]'))) { var kay = K.menuKaynak && K.menuKaynak.closest('.k-yorum'), adE = kay ? kay.querySelector('.k-yorum-h b').textContent : D.detay.yorumlar[0].ad;
+      K.engelAd = adE; K.pencere('engelle', { baslik: '"' + adE + '" engellensin mi?', acik: true, yer: x.closest('.k-sahne') || undefined }); }
+    if ((x = t.closest('[data-engelle-onay]'))) { var ad2 = K.engelAd, gizli = [].filter.call(document.querySelectorAll('.k-yorum'), function(a){ var b = a.querySelector('.k-yorum-h b'); return b && b.textContent === ad2; });
+      gizli.forEach(function(a){ a.hidden = true; });
+      K.toast('"' + ad2 + '" engellendi', { ikon: 'fa-user-slash', geriAl: true, alt: 'Yorumlarını artık görmezsin', eylemFn: function(){ gizli.forEach(function(a){ a.hidden = false; }); } }); }
+    if ((x = t.closest('[data-menu-ac]'))) { ev.preventDefault(); ev.stopPropagation(); K.menuKaynak = x; K.menu(x.getAttribute('data-menu-ac'), { hedef: x, yer: x.closest('.k-sahne') || undefined }); }
     if ((x = t.closest('[data-kopyala]'))) { var k0 = ustKatman(); if (k0) k0.kapat(); K.toast('Bağlantı kopyalandı', { ikon: 'fa-link', yer: x.closest('.k-sahne') || undefined }); return; }
     if ((x = t.closest('[data-toast]'))) K.toast(x.getAttribute('data-toast'), { tur: 'basari' });
     /* dış kaynak (K47): kaynağın adresi panelde tutulur, uygulama içi tarayıcıda açılır; prototipte adres yok → kısa bilgi */

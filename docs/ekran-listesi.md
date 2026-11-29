@@ -902,6 +902,14 @@ Hesabım sekmesi, kaydedilenler, takip, geçmiş, bildirimler, tercihler, ayarla
 | E-514 | Güvenlik · oturumlar | hesap | Ayarlar | `hesabim-guvenlik.html` | — | Cihaz satırları; bu cihaz dışındakileri kapat | `ekranlar/hesap/guvenlik.html?sekme=oturumlar` | ✓ |
 | E-515 | Gizlilik ve veriler | hesap | Ayarlar | `hesabim-gizlilik.html` | — | İzinler özeti (bildirim, konum, mikrofon), kişiselleştirme, verilerimi indir, KVKK başvurusu, Hesabı sil | `ekranlar/hesap/gizlilik.html` | ✓ |
 | E-516 | Verilerimi indir · talep alındı | durum | Ayarlar | `hesabim-gizlilik.html` | — | E-postaya gönderilecek notu | `ekranlar/hesap/gizlilik.html?durum=talep` | ✓ |
+| E-790 | Yorum seçenekleri · Bu kullanıcıyı engelle | durum | Yorumlar | — | — | P-01 (Beyar 29.11; App Store 1.2): yorumun ⋯ menüsünde Bildir · Kopyala · Bu kullanıcıyı engelle | `ekranlar/icerik/yorumlar.html?durum=engelle-menu` | ✓ |
+| E-791 | Kullanıcıyı engelle · onay | sistem | Yorumlar | — | — | Kitin onay penceresi; tek yönlü, engellenen fark etmez | `ekranlar/icerik/yorumlar.html?durum=engelle` | ✓ |
+| E-792 | Kullanıcı engellendi | durum | Yorumlar | — | — | O okurun yorumları ve yanıtları tamamen kalkar (yer tutucu yok); "engellendi · Geri al" bildirimi | `ekranlar/icerik/yorumlar.html?durum=engellendi` | ✓ |
+| E-793 | Engellenen kullanıcılar | hesap | Ayarlar | — | — | Gizlilik ve Veriler › Topluluk; kişi satırı + Engeli kaldır; misafirde aynı (cihazda, ayrı uyarı yok) | `ekranlar/hesap/engellenenler.html` | ✓ |
+| E-794 | Engellenen kullanıcılar · boş | durum | Ayarlar | — | — | Engellediğin kimse yok | `ekranlar/hesap/engellenenler.html?durum=bos` | ✓ |
+| E-795 | Engellenen kullanıcılar · yükleniyor | durum | Ayarlar | — | — | İskelet | `ekranlar/hesap/engellenenler.html?durum=yukleniyor` | ✓ |
+| E-796 | Engellenen kullanıcılar · hata | durum | Ayarlar | — | — | Sunucu / zaman aşımı | `ekranlar/hesap/engellenenler.html?durum=hata` | ✓ |
+| E-797 | Engeli kaldır | sistem | Ayarlar | — | — | Onay penceresi; satır kalkar, "Engel kaldırıldı · Geri al" | `ekranlar/hesap/engellenenler.html?durum=kaldirildi` | ✓ |
 | E-517 | Hesabı sil · bilgilendirme | hesap | Hesap silme | `hesabim-gizlilik.html` (silme akışı) | — | Neler silinir; uygulama içinden silme iki mağazada zorunlu | `ekranlar/hesap/hesap-sil.html` | ✓ |
 | E-518 | Hesabı sil · doğrulama | hesap | Hesap silme | — | — | Şifre ya da sosyal hesapla yeniden doğrula; son onay penceresi | `ekranlar/hesap/hesap-sil.html?adim=dogrula` | ✓ |
 | E-519 | Hesabı sil · silindi | durum | Hesap silme | `hesap-silindi.html` | — | Hesap silindi; misafir olarak devam | `ekranlar/hesap/hesap-sil.html?adim=silindi` | ✓ |

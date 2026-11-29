@@ -9,7 +9,8 @@
   Yapı K31: Dada Gastro yorum yapısı, kitin K.yorumlar() bileşeniyle (özet kartı, Yorum yaz / misafirde giriş, bilgi notu, süzgeç çipleri, kartsız yorumlar, editör yanıtı gri kutuda).
   Üstte haberin kendisi (kısa satır, dokununca habere döner); üst çubukta sıralama.
   Parametreler: ?uye=0 misafir (Beğen ve Yanıtla üyelik tetik panelini açar)
-    ?durum=yaz (alt sayfa, klavye açık; &hal=gonderiliyor) | yanitla | gonderildi | yukleniyor | daha-fazla (&hal=son|hata) | bos | hata (&hata=zaman-asimi) | cevrimdisi (&onbellek=0)
+    ?durum=yaz (alt sayfa, klavye açık; &hal=gonderiliyor) | yanitla | gonderildi
+    | engelle-menu (P-01: yorum seçenekleri açık, "Bu kullanıcıyı engelle") | engelle (onay penceresi) | engellendi (o okurun yorumları ve yanıtları tamamen kalktı + "engellendi · Geri al") | yukleniyor | daha-fazla (&hal=son|hata) | bos | hata (&hata=zaman-asimi) | cevrimdisi (&onbellek=0)
   Veri: D.detay (asgari ücret haberi ve 4 yorumu; public haber-detay.html). Yeni yorum uydurulmadı.
   Varsayımlar (onaylanmadı): yazılan yorum örneği kit vitrinindeki gibi (Ece, ilk yorumun metni); sayfa sonunda "Hepsi bu kadar" (haberin 4 yorumu var).
 -->
@@ -88,6 +89,15 @@ html[data-tema="koyu"] .kb-s span.a{background:#0A84FF}
   }
   if (DUR === 'yanitla') klavyeli(yanitla(Y[2], true));
   if (DUR === 'gonderildi') K.toast('Yorumun gönderildi', { tur: 'basari', alt: 'Yorumlar denetim sonrası yayınlanır', sure: 0 });
+  /* P-01 kullanıcı engelleme (Beyar 29.11): ilk okur yorumu üzerinden; kitin menü, pencere ve bildirim kalıpları */
+  var ilkMenu = e.querySelector('.k-yorum [data-menu-ac="yorum"]'), ilkAd = ilkMenu ? ilkMenu.closest('.k-yorum').querySelector('.k-yorum-h b').textContent : '';
+  if (DUR === 'engelle-menu' && ilkMenu) { K.menuKaynak = ilkMenu; K.menu('yorum', { hedef: ilkMenu, acik: true }); }
+  if (DUR === 'engelle' && ilkMenu) { K.menuKaynak = ilkMenu; K.engelAd = ilkAd; K.pencere('engelle', { baslik: '"' + ilkAd + '" engellensin mi?', acik: true }); }
+  if (DUR === 'engellendi' && ilkMenu) {
+    var gizli = [].filter.call(e.querySelectorAll('.k-yorum'), function(a){ return a.querySelector('.k-yorum-h b').textContent === ilkAd; });
+    gizli.forEach(function(a){ a.hidden = true; });
+    K.toast('"' + ilkAd + '" engellendi', { ikon: 'fa-user-slash', geriAl: true, alt: 'Yorumlarını artık görmezsin', sure: 0, eylemFn: function(){ gizli.forEach(function(a){ a.hidden = false; }); } });
+  }
 
   /* Yanıtla (üye) alt sayfayı açar; misafirde Beğen ve Yanıtla üyelik tetik panelini (yakalama evresinde, kitin beğeni sayacından önce) */
   document.addEventListener('click', function(ev){

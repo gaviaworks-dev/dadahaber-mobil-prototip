@@ -8,6 +8,7 @@
   GİZLİLİK VE VERİLER · E-515–E-516 · alt çubukta "Hesabım".
   Yapı: büyük başlık → Telefon izinleri özeti (bildirim, konum, mikrofon; dokununca telefonun ayarları) → Kişiselleştirme ve analitik (4 anahtar)
         → Verilerim (Verilerimi indir, KVKK başvurusu, Gizlilik ve KVKK, Açık Rıza Metni) → Hesabı sil (tehlike; silme akışına gider).
+  P-01 (29.11): Kişiselleştirme'nin altında "Topluluk › Engellenen kullanıcılar" (ekranlar/hesap/engellenenler.html).
   Parametreler: ?durum=talep (Verilerimi indir · talep alındı: e-postaya gönderilecek notu; satır "Talep edildi") · ?uye=0 (Verilerim ve Hesabı sil yok) · ?tema=koyu · ?calan=1
   Veri: public hesabim-gizlilik.html (4 izin ve alt metinleri, "Kapalıyken de reklam görürsün…", Verilerim satırları, "48 saat sürebilir", Hesabı Sil metni),
         acik-riza-metni.html (rızayı geri alma), iletisim.html (KVKK kanalı kvkk@dadahaber.com · 30 gün).
@@ -35,6 +36,8 @@
       { ikon: 'fa-chart-simple', baslik: 'Anonim kullanım analitiği', alt: 'Ne kadar okunduğu, kimliksiz olarak', sag: 'anahtar', on: true },
       { ikon: 'fa-bullhorn', baslik: 'Kişiselleştirilmiş reklam', alt: 'Kapalıyken de reklam görürsün', sag: 'anahtar', on: false }],
       'Rızanı istediğin zaman buradan geri alabilirsin; geri alma o tarihten sonraki işlemleri etkiler. <a class="k-bag" href="' + y('acik-riza-metni') + '">Açık Rıza Metni</a>') +
+    /* P-01 (Beyar 29.11): engellenen kullanıcılar; üyede ve misafirde aynı satır (misafirde engeller bu cihazda) */
+    K.grup('Topluluk', [{ ikon: 'fa-user-slash', baslik: 'Engellenen kullanıcılar', alt: 'Yorumlarını görmediğin okurlar', sag: 'deger', deger: '2', href: K.u('ekranlar/hesap/engellenenler.html') }]) +
     (K.uye ? K.grup('Verilerim', [{ ikon: 'fa-file-arrow-down', baslik: 'Verilerimi indir', alt: 'Profil, takip, kaydedilenler, geçmiş', sag: 'deger', deger: TALEP ? 'Talep edildi' : 'Talep et', pasif: TALEP, href: K.u('ekranlar/hesap/gizlilik.html', { durum: 'talep' }) },
       { ikon: 'fa-scale-balanced', baslik: 'KVKK başvurusu', alt: 'Bilgi, düzeltme ve silme talepleri', href: K.u('ekranlar/hesap/iletisim.html', { kanal: 'kvkk' }) },
       { ikon: 'fa-user-shield', baslik: 'Gizlilik ve KVKK', alt: 'Verilerin nasıl işlendiği', href: y('gizlilik-ve-kvkk') }], 'İndirme bağlantısı hazır olduğunda ece.yilmaz@eposta.com adresine gönderilir.') +
