@@ -28,10 +28,16 @@
 .bl-kart .ust{display:flex;align-items:center;gap:var(--b-8);font-size:20px;font-weight:var(--y-kalin);letter-spacing:-.02em}
 .bl-kart .ust i{width:28px;height:28px;border-radius:var(--k-ic);background:var(--marka);color:var(--siyah);display:grid;place-items:center;font-size:12px}
 .bl-kart .son{font-size:13px;line-height:1.35;opacity:.88;margin-top:var(--b-4);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.bl-kart .ok{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;transition:transform .2s;flex:none}
+.bl-kart .ok{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;transition:transform .32s cubic-bezier(.2,.8,.2,1);flex:none}
 .bl-b.is-acik .bl-kart .ok{transform:rotate(180deg)}
-.bl-b .bl-ic{display:none;padding:var(--b-12) 0 var(--b-4)} /* başlık ve ilk çip kartla aynı sol çizgide */
-.bl-b.is-acik .bl-ic{display:block}
+/* Açılma yumuşak (Yasin Bey 2.12: "tak diye açılmasın"): yükseklik 0'dan içerik boyuna kayar, içerik solar; ok döner */
+.bl-b .bl-ic{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .24s ease}
+.bl-b.is-acik .bl-ic{grid-template-rows:1fr;opacity:1}
+.bl-b .bl-ic>div{overflow:hidden;min-height:0}
+.bl-b .bl-ic>div>div{padding:var(--b-12) 0 var(--b-4)} /* başlık ve ilk çip kartla aynı sol çizgide */
+.bl-b .bl-kart{transition:transform .15s}
+.bl-b .bl-kart:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.bl-b .bl-ic,.bl-b .bl-kart,.bl-kart .ok{transition:none}}
 .bl-ic .k-grup-b{margin-top:var(--b-16)}
 /* alt başlıklar her grupta tek satır, yana kayar (Beyar 2.12); sağ kenara taşar, ilk çip başlıkla hizalı */
 .bl-ic .k-cip-izgara{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--kenar));padding-right:var(--kenar);scroll-snap-type:x proximity}
@@ -53,7 +59,7 @@
     var ac = b.ad === acik;
     return '<div class="bl-b' + (ac ? ' is-acik' : '') + '"><button type="button" class="bl-kart" aria-expanded="' + ac + '" data-bolum="' + b.ad + '" style="background-image:' + BL.gorsel(b) + '">' +
       '<span class="t"><span class="ust">' + K.I(b.ikon) + b.ad + '</span><span class="son">' + (b.haberler && b.haberler[0] ? b.haberler[0].baslik : BL.ACIKLAMA[b.ad]) + '</span></span>' +
-      '<span class="ok">' + K.I('fa-chevron-down') + '</span></button><div class="bl-ic">' + altKategoriler(b.ad) + '</div></div>';
+      '<span class="ok">' + K.I('fa-chevron-down') + '</span></button><div class="bl-ic"><div><div>' + altKategoriler(b.ad) + '</div></div></div></div>';
   }).join('') + '</div>';
   var e = BL.kabuk(bas + liste);
   e.addEventListener('click', function(ev){ var k = ev.target.closest('.bl-kart'); if (!k) return; ev.preventDefault();
