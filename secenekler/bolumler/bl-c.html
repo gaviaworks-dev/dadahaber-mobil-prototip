@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<title>BL-C · Kapaklı kartlar</title>
+<!--
+  BÖLÜMLER KONSEPTİ C · Kapaklı kartlar (Yasin Bey revize dokümanı madde 6, 2.12). Büyük başlık → her bölüm geniş
+  görselli bir kart (ikon + ad + açıklama, bölümün son haber başlığı) → kartın altında tek satır alt başlık şeridi:
+  en başta "Tümü", sonra en çok kullanılan alt başlıklar, sonda "+N" (bütün alt başlıklar alt sayfada) → Dinle ve İzle.
+  Açılır-kapanır satır yok; her bölüm aynı anda görünür, sayfa kaydırılarak gezilir. KİT ADAYI: .bl-kart (bölüm kartı).
+-->
+<link rel="stylesheet" href="../_ortak/cerceve.css">
+<link rel="stylesheet" href="../_ortak/marka.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="../_ortak/icerik.js"></script>
+<script src="../_ortak/cerceve.js"></script>
+<script src="../_ortak/icerik-ek.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="ortak.js"></script>
+<style>
+.bl-liste{padding:var(--b-8) var(--kenar) var(--b-8);display:flex;flex-direction:column;gap:var(--b-24)}
+.bl-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;border-radius:var(--k-kart);overflow:hidden;padding:var(--b-16);color:#fff;background-size:cover;background-position:center;background-color:var(--zemin-2)}
+.bl-kart::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.82) 100%)}
+.bl-kart>*{position:relative}
+.bl-kart .ust{display:flex;align-items:center;gap:var(--b-8);font-size:22px;font-weight:var(--y-kalin);letter-spacing:-.02em}
+.bl-kart .ust i{width:30px;height:30px;border-radius:var(--k-ic);background:var(--marka);color:var(--siyah);display:grid;place-items:center;font-size:13px}
+.bl-kart .son{font-size:13.5px;line-height:1.35;opacity:.9;margin-top:var(--b-8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bl-serit{display:flex;gap:var(--b-8);overflow-x:auto;scrollbar-width:none;margin:var(--b-12) calc(-1 * var(--kenar)) 0;padding:0 var(--kenar)}
+.bl-serit::-webkit-scrollbar{display:none}
+.bl-tumu{border-color:var(--marka-metin);color:var(--marka-metin);font-weight:var(--y-kalin)}
+.bl-arti{color:var(--metin-3)}
+.k-sayfa .k-grup-b{margin-top:var(--b-16)}
+</style>
+</head>
+<body>
+<div class="ekran" id="ekran"></div>
+<script>
+(function(){
+  var bas = '<div class="k-ust-bosluk"></div><div class="k-bbas"><h1>Bölümler</h1><p>' + D.bolumler.length + ' bölüm ve bütün alt başlıklar</p></div>';
+  var liste = '<div class="bl-liste">' + D.bolumler.map(function(b, i){
+    var a = BL.altlar(b.ad), gor = a.slice(0, 5), kalan = a.length - gor.length;
+    return '<div><a class="bl-kart" href="' + K.bolumYol(b.ad) + '" style="background-image:' + BL.gorsel(b) + '"><span class="ust">' + K.I(b.ikon) + b.ad + '</span>' +
+      '<span class="son">' + (b.haberler && b.haberler[0] ? b.haberler[0].baslik : BL.ACIKLAMA[b.ad]) + '</span></a>' +
+      '<div class="bl-serit">' + BL.tumu(b.ad) + gor.map(function(x){ return BL.cip(x, b.ad); }).join('') +
+      (kalan > 0 ? '<a class="k-cip bl-arti" href="#" data-bolum="' + i + '">+' + kalan + '</a>' : '') + '</div></div>';
+  }).join('') + '</div>';
+  var e = BL.kabuk(bas + liste);
+  e.addEventListener('click', function(ev){ var k = ev.target.closest('[data-bolum]'); if (!k) return; ev.preventDefault();
+    var b = D.bolumler[+k.dataset.bolum]; K.sayfa({ baslik: b.ad, alt: BL.altlar(b.ad).length + ' alt başlık', icerik: BL.gruplar(b.ad) }); });
+})();
+</script>
+</body>
+</html>

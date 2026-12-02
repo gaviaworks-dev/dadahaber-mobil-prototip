@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<title>BL-A · Görsel ızgara</title>
+<!--
+  BÖLÜMLER KONSEPTİ A · Görsel ızgara (Yasin Bey revize dokümanı madde 6, 2.12). Büyük başlık → 8 bölüm iki sütunlu
+  görsel karolar (bölümün güncel haber görseli, koyu örtü, ikon + ad + alt başlık sayısı) → Dinle ve İzle.
+  Karoya dokununca alt sayfa: bölüm açıklaması, en başta "Tümü", ardından grup başlıklarıyla bütün alt başlıklar.
+  Açılır-kapanır satır yok; sayfa tek bakışta 8 bölümü gösterir. KİT ADAYI: .bl-karo (görsel karo).
+-->
+<link rel="stylesheet" href="../_ortak/cerceve.css">
+<link rel="stylesheet" href="../_ortak/marka.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="../_ortak/icerik.js"></script>
+<script src="../_ortak/cerceve.js"></script>
+<script src="../_ortak/icerik-ek.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="ortak.js"></script>
+<style>
+.bl-izgara{display:grid;grid-template-columns:1fr 1fr;gap:var(--b-12);padding:var(--b-8) var(--kenar) var(--b-24)}
+.bl-karo{position:relative;aspect-ratio:1/1.08;border-radius:var(--k-kart);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--b-12);color:#fff;background-size:cover;background-position:center;background-color:var(--zemin-2)}
+.bl-karo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 100%)}
+.bl-karo>*{position:relative}
+.bl-karo .bi{width:32px;height:32px;border-radius:var(--k-ic);background:var(--marka);color:var(--siyah);display:grid;place-items:center;font-size:14px;margin-bottom:auto}
+.bl-karo b{font-size:19px;font-weight:var(--y-kalin);letter-spacing:-.01em}
+.bl-karo small{font-size:12.5px;opacity:.82;margin-top:2px}
+.bl-tumu{border-color:var(--marka-metin);color:var(--marka-metin);font-weight:var(--y-kalin)}
+.k-sayfa .bl-ac{font-size:14px;color:var(--metin-3);margin:0 0 var(--b-16)}
+.k-sayfa .k-grup-b{margin-top:var(--b-16)}
+</style>
+</head>
+<body>
+<div class="ekran" id="ekran"></div>
+<script>
+(function(){
+  var bas = '<div class="k-ust-bosluk"></div><div class="k-bbas"><h1>Bölümler</h1><p>' + D.bolumler.length + ' bölüm ve bütün alt başlıklar</p></div>';
+  var izgara = '<div class="bl-izgara">' + D.bolumler.map(function(b, i){
+    return '<a class="bl-karo" href="#" data-bolum="' + i + '" style="background-image:' + BL.gorsel(b) + '"><span class="bi">' + K.I(b.ikon) + '</span><b>' + b.ad + '</b><small>' + BL.altlar(b.ad).length + ' alt başlık</small></a>';
+  }).join('') + '</div>';
+  var e = BL.kabuk(bas + izgara);
+  function ac(b){ K.sayfa({ baslik: b.ad, icerik: '<p class="bl-ac">' + BL.ACIKLAMA[b.ad] + '</p>' + BL.gruplar(b.ad) }); }
+  e.addEventListener('click', function(ev){ var k = ev.target.closest('[data-bolum]'); if (!k) return; ev.preventDefault(); ac(D.bolumler[+k.dataset.bolum]); });
+  if (K.q.get('acik') !== '0' && K.q.get('durum') === 'sayfa') ac(D.bolumler[0]);
+})();
+</script>
+</body>
+</html>
