@@ -8,7 +8,7 @@
   BÖLÜMLER KONSEPTİ C · Kapaklı kartlar (Yasin Bey revize dokümanı madde 6; Yasin Bey 2.12 13.04 düzeltmesi: "kapaklı
   kart görseli dikeyde küçülsün; Gündem'e tıklanınca altındakiler açılsın, Siyaset vs."). Büyük başlık → her bölüm alçak
   görselli bir kart (ikon + ad + bölümün son haber başlığı, sağda açılma oku) → karta dokununca altında "Tümü" ve grup
-  başlıklarıyla bütün alt başlıklar (çip ızgarası) açılır, tekrar dokununca kapanır; bir anda tek bölüm açık, Gündem
+  başlıklarıyla bütün alt başlıklar (çip ızgarası) açılır [13.24: yalnız ilk grup, "Alt Kategoriler" başlığıyla, tek satır], tekrar dokununca kapanır; bir anda tek bölüm açık, Gündem
   açık gelir → Dinle ve İzle. Parametre: ?acik=<bölüm> (ör. Spor) · ?tema=koyu. KİT ADAYI: .bl-kart (bölüm kartı).
 -->
 <link rel="stylesheet" href="../_ortak/cerceve.css">
@@ -45,12 +45,15 @@
 <script>
 (function(){
   var acik = K.q.get('acik') || 'Gündem';
+  /* Yasin Bey 2.12 13.24: açılan bölümde yalnız ilk grup ("Temel Kategoriler" vb.) "Alt Kategoriler" olarak; başında Tümü */
+  function altKategoriler(ad){ var ilk = (BL.SUTUN[ad] || [])[0]; if (!ilk) return '';
+    return '<span class="k-grup-b" style="margin-top:0">Alt Kategoriler</span><div class="k-cip-izgara">' + BL.tumu(ad) + ilk[1].map(function(x){ return BL.cip(x, ad); }).join('') + '</div>'; }
   var bas = '<div class="k-ust-bosluk"></div><div class="k-bbas"><h1>Bölümler</h1><p>' + D.bolumler.length + ' bölüm ve bütün alt başlıklar</p></div>';
   var liste = '<div class="bl-liste">' + D.bolumler.map(function(b){
     var ac = b.ad === acik;
     return '<div class="bl-b' + (ac ? ' is-acik' : '') + '"><button type="button" class="bl-kart" aria-expanded="' + ac + '" data-bolum="' + b.ad + '" style="background-image:' + BL.gorsel(b) + '">' +
       '<span class="t"><span class="ust">' + K.I(b.ikon) + b.ad + '</span><span class="son">' + (b.haberler && b.haberler[0] ? b.haberler[0].baslik : BL.ACIKLAMA[b.ad]) + '</span></span>' +
-      '<span class="ok">' + K.I('fa-chevron-down') + '</span></button><div class="bl-ic">' + BL.gruplar(b.ad) + '</div></div>';
+      '<span class="ok">' + K.I('fa-chevron-down') + '</span></button><div class="bl-ic">' + altKategoriler(b.ad) + '</div></div>';
   }).join('') + '</div>';
   var e = BL.kabuk(bas + liste);
   e.addEventListener('click', function(ev){ var k = ev.target.closest('.bl-kart'); if (!k) return; ev.preventDefault();
