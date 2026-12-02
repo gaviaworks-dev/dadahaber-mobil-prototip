@@ -20,7 +20,7 @@
 <script src="../kit/kit.js"></script>
 <script src="ortak.js"></script>
 <style>
-.bl-serit{display:flex;gap:var(--b-8);overflow-x:auto;scrollbar-width:none;padding:var(--b-4) var(--kenar) var(--b-16);scroll-snap-type:x proximity}
+.bl-serit{display:flex;gap:var(--b-8);overflow-x:auto;scrollbar-width:none;padding:var(--b-4) var(--kenar) var(--b-16);scroll-snap-type:x proximity;scroll-padding-inline:var(--kenar)} /* ilk kutu metinle aynı hizada (Beyar 2.12) */
 .bl-serit::-webkit-scrollbar{display:none}
 .bl-kutu{flex:none;width:96px;height:96px;border-radius:var(--k-kontrol);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--b-8);color:#fff;background-size:cover;background-position:center;background-color:var(--zemin-2);scroll-snap-align:start;border:2px solid transparent}
 .bl-kutu::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.78) 100%)}
