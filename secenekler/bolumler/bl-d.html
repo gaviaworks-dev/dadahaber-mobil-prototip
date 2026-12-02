@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<title>BL-D · Görselli şerit + bölüm içeriği</title>
+<!--
+  BÖLÜMLER KONSEPTİ D (Yasin Bey seçimi BL-A, Beyar 2.12: "1'deki görsel yapı, ama ufak kutularda yatayda; 2'deki temel
+  kategori içeriği gibi; tıklayınca alt kısımlar gelsin; 3'teki görsel çok büyük"). Büyük başlık → bölümler yatay
+  şeritte küçük görselli kutular (görsel + koyu örtü + ikon + ad; seçili kutu sarı çerçeve) → seçili bölümün içeriği:
+  açıklama, en başta "Tümü" satırı, grup başlıklarıyla alt başlık satırları → Dinle ve İzle.
+  KİT ADAYI: .bl-kutu (küçük görselli bölüm kutusu), .bl-satir (alt başlık satırı).
+-->
+<link rel="stylesheet" href="../_ortak/cerceve.css">
+<link rel="stylesheet" href="../_ortak/marka.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="../_ortak/icerik.js"></script>
+<script src="../_ortak/cerceve.js"></script>
+<script src="../_ortak/icerik-ek.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="ortak.js"></script>
+<style>
+.bl-serit{display:flex;gap:var(--b-8);overflow-x:auto;scrollbar-width:none;padding:var(--b-4) var(--kenar) var(--b-16);scroll-snap-type:x proximity}
+.bl-serit::-webkit-scrollbar{display:none}
+.bl-kutu{flex:none;width:96px;height:96px;border-radius:var(--k-kontrol);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--b-8);color:#fff;background-size:cover;background-position:center;background-color:var(--zemin-2);scroll-snap-align:start;border:2px solid transparent}
+.bl-kutu::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.78) 100%)}
+.bl-kutu>*{position:relative}
+.bl-kutu .bi{position:absolute;top:var(--b-8);left:var(--b-8);width:24px;height:24px;border-radius:6px;background:var(--marka);color:var(--siyah);display:grid;place-items:center;font-size:11px}
+.bl-kutu b{font-size:14px;font-weight:var(--y-kalin);line-height:1.15}
+.bl-kutu.is-secili{border-color:var(--marka)}
+.bl-ic{padding:0 var(--kenar)}
+.bl-ic h2{font-size:22px;font-weight:var(--y-kalin);letter-spacing:-.02em;display:flex;align-items:center;gap:var(--b-8)}
+.bl-ic h2 i{font-size:16px;color:var(--marka-metin)}
+.bl-ic>p{font-size:13.5px;color:var(--metin-3);margin-top:var(--b-4)}
+.bl-ic .k-grup-b{margin-top:var(--b-24)}
+.bl-satir{display:flex;align-items:center;min-height:var(--dokun);padding:var(--b-8) 0;border-bottom:1px solid var(--cizgi);font-size:15.5px;font-weight:var(--y-orta);color:var(--metin)}
+.bl-satir span{flex:1}
+.bl-satir i{font-size:12px;color:var(--metin-3)}
+.bl-satir.tumu{color:var(--marka-metin);font-weight:var(--y-kalin);margin-top:var(--b-12)}
+.bl-satir.tumu i{color:var(--marka-metin)}
+</style>
+</head>
+<body>
+<div class="ekran" id="ekran"></div>
+<script>
+(function(){
+  var sec = Math.max(0, D.bolumler.map(function(b){ return b.ad; }).indexOf(K.q.get('bolum') || 'Gündem'));
+  function ciz(){
+    var b = D.bolumler[sec];
+    var bas = '<div class="k-ust-bosluk"></div><div class="k-bbas"><h1>Bölümler</h1><p>' + D.bolumler.length + ' bölüm ve bütün alt başlıklar</p></div>';
+    var serit = '<div class="bl-serit" role="tablist">' + D.bolumler.map(function(x, i){
+      return '<button type="button" role="tab" aria-selected="' + (i === sec) + '" class="bl-kutu' + (i === sec ? ' is-secili' : '') + '" data-sec="' + i + '" style="background-image:' + BL.gorsel(x) + '"><span class="bi">' + K.I(x.ikon) + '</span><b>' + x.ad + '</b></button>'; }).join('') + '</div>';
+    var ic = '<div class="bl-ic"><h2>' + K.I(b.ikon) + b.ad + '</h2><p>' + BL.ACIKLAMA[b.ad] + '</p>' +
+      '<a class="bl-satir tumu" href="' + K.bolumYol(b.ad) + '"><span>Tümü</span>' + K.I('fa-chevron-right') + '</a>' +
+      BL.SUTUN[b.ad].map(function(s){ return '<span class="k-grup-b">' + s[0] + '</span>' + s[1].map(function(x){
+        return '<a class="bl-satir" href="' + K.altYol(x, b.ad) + '"><span>' + x + '</span>' + K.I('fa-chevron-right') + '</a>'; }).join(''); }).join('') + '</div>';
+    return bas + serit + ic;
+  }
+  var e = BL.kabuk(ciz());
+  e.addEventListener('click', function(ev){ var t = ev.target.closest('[data-sec]'); if (!t) return; sec = +t.dataset.sec;
+    var y = e.querySelector('.bl-serit').scrollLeft; BL.kabuk(ciz()); e.querySelector('.bl-serit').scrollLeft = y; });
+})();
+</script>
+</body>
+</html>
