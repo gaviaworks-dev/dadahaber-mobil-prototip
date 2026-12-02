@@ -30,9 +30,13 @@
 .bl-kart .son{font-size:13px;line-height:1.35;opacity:.88;margin-top:var(--b-4);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .bl-kart .ok{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;transition:transform .2s;flex:none}
 .bl-b.is-acik .bl-kart .ok{transform:rotate(180deg)}
-.bl-b .bl-ic{display:none;padding:var(--b-12) var(--b-4) var(--b-4)}
+.bl-b .bl-ic{display:none;padding:var(--b-12) 0 var(--b-4)} /* başlık ve ilk çip kartla aynı sol çizgide */
 .bl-b.is-acik .bl-ic{display:block}
 .bl-ic .k-grup-b{margin-top:var(--b-16)}
+/* alt başlıklar her grupta tek satır, yana kayar (Beyar 2.12); sağ kenara taşar, ilk çip başlıkla hizalı */
+.bl-ic .k-cip-izgara{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--kenar));padding-right:var(--kenar);scroll-snap-type:x proximity}
+.bl-ic .k-cip-izgara::-webkit-scrollbar{display:none}
+.bl-ic .k-cip-izgara .k-cip{flex:none;scroll-snap-align:start}
 .bl-tumu{border-color:var(--marka-metin);color:var(--marka-metin);font-weight:var(--y-kalin)}
 </style>
 </head>
