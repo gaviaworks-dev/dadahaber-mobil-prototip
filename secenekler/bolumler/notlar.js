@@ -2,10 +2,10 @@
    ekranlar/icerik/bolumler.html (açılır satırlar + çip grupları). Üçünde de M-90 kuralı: "Bütün … haberleri" yok, "Tümü" var.
    Referanslar fikir düzeyinde (yapı ve düzen); bu çalışmada ekranları ayrıca açılıp incelenmedi. */
 ALT = [
+  { kod: "BL-D", ad: "Görselli şerit + bölüm içeriği (A + B, Beyar 2.12)", dosya: "bl-d.html", ref: ["<b>BL-A:</b> görselli bölüm kutuları (küçültülmüş, yatay)", "<b>BL-B:</b> seçili bölümün grup başlıklı alt başlıkları"] },
   { kod: "BL-A", ad: "Görsel ızgara", dosya: "bl-a.html", ref: ["<b>Apple News:</b> konu karoları", "<b>Google News:</b> konu ızgarası", "<b>Spotify:</b> göz at karoları"] },
   { kod: "BL-B", ad: "Sekmeli bölüm", dosya: "bl-b.html", ref: ["<b>BBC News:</b> bölüm sekmeleri", "<b>Flipboard:</b> konu kapağı", "<b>App Store:</b> kategori sayfası"] },
-  { kod: "BL-C", ad: "Kapaklı kartlar", dosya: "bl-c.html", ref: ["<b>Netflix:</b> görselli raflar", "<b>The Guardian:</b> bölüm başlıkları", "<b>Instagram:</b> keşfet şeridi"] },
-  { kod: "BL-D", ad: "Görselli şerit + bölüm içeriği (A + B, Beyar 2.12)", dosya: "bl-d.html", ref: ["<b>BL-A:</b> görselli bölüm kutuları (küçültülmüş, yatay)", "<b>BL-B:</b> seçili bölümün grup başlıklı alt başlıkları"] }
+  { kod: "BL-C", ad: "Kapaklı kartlar", dosya: "bl-c.html", ref: ["<b>Netflix:</b> görselli raflar", "<b>The Guardian:</b> bölüm başlıkları", "<b>Instagram:</b> keşfet şeridi"] }
 ];
 TAVSIYE = '<div class="eyb">SEÇİM (2.12)</div><h2>BL-D · Görselli şerit + bölüm içeriği</h2><p style="margin-top:10px">Yasin Bey BL-A\'yı seçti; Beyar: görseller küçük kutularda yatay şeritte, dokununca seçili bölümün alt başlıkları B\'deki gibi gelsin, C\'deki büyük görseller olmasın. BL-D bunu birleştirir; onay bekliyor.</p><div class="eyb" style="margin-top:24px">İLK TAVSİYE</div><h2>BL-C · Kapaklı kartlar</h2><p style="margin-top:10px">Bugünkü düzenin işini (bütün bölümler ve alt başlıklar tek sayfada) koruyup açılır-kapanır satırı kaldırıyor; her bölüm kendi görseli ve son haberiyle "konsept" bir vitrine dönüşüyor, "Tümü" her kartın altında ilk sırada. BL-A daha sade ama alt başlıklar bir dokunuş geride; BL-B tek bölüme odaklanıyor ama sekmeler arasında gezmek gerekiyor.</p>' +
   '<p style="margin-top:10px"><b>BL-A</b> artı: 8 bölüm tek bakışta, en sade. Eksi: alt başlıklar alt sayfada, bir adım daha. · <b>BL-B</b> artı: seçili bölümün bütün alt başlıkları okunaklı satırlarda. Eksi: aynı anda tek bölüm. · <b>BL-C</b> artı: görsel ve canlı (son haber), Tümü ve sık alt başlıklar elin altında. Eksi: sayfa uzun, 8 kart kaydırılarak geziliyor.</p>';
